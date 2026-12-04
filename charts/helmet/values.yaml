@@ -1020,12 +1020,14 @@ exports:
       ##
       metricRelabelings: []
 
-      ## @param serviceMonitor.relabelings [array] Specify general relabeling. The default copies the pod's `app` label onto the target
+      ## @param serviceMonitor.relabelings [array] Specify general relabeling
       ##
-      relabelings:
-        - sourceLabels:
-            - __meta_kubernetes_pod_label_app
-          targetLabel: app
+      relabelings: []
+
+      ## @param serviceMonitor.podTargetLabels [array] Pod labels copied onto the scraped metrics
+      ##
+      podTargetLabels:
+        - app
 
       ## @param serviceMonitor.selector Prometheus instance selector labels
       ## ref: https://github.com/bitnami/charts/tree/master/bitnami/prometheus-operator#prometheus-configuration
@@ -1087,12 +1089,14 @@ exports:
       ##
       honorLabels: true
 
-      ## @param podMonitor.relabelings [array] Specify general relabeling. The default copies the pod's `app` label onto the target
+      ## @param podMonitor.relabelings [array] Specify general relabeling
       ##
-      relabelings:
-        - sourceLabels:
-            - __meta_kubernetes_pod_label_app
-          targetLabel: app
+      relabelings: {}
+
+      ## @param podMonitor.podTargetLabels [array] Pod labels copied onto the scraped metrics
+      ##
+      podTargetLabels:
+        - app
 
       ## @param podMonitor.metricRelabelings [array] Specify additional relabeling of metrics
       ##

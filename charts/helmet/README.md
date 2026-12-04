@@ -590,7 +590,8 @@ an extra object does not automatically wire it into the Deployment.
 | `serviceMonitor.interval`          | How frequently to scrape metrics                                                                | `""`      |
 | `serviceMonitor.scrapeTimeout`     | Timeout after which the scrape is ended                                                         | `""`      |
 | `serviceMonitor.metricRelabelings` | Specify additional relabeling of metrics                                                        | `[]`      |
-| `serviceMonitor.relabelings`       | Specify general relabeling; the default copies the pod's `app` label                            | `[app]`   |
+| `serviceMonitor.relabelings`       | Specify general relabeling                                                                      | `[]`      |
+| `serviceMonitor.podTargetLabels`   | Pod labels copied onto the scraped metrics                                                      | `[app]`   |
 | `serviceMonitor.selector`          | Prometheus instance selector labels                                                             | `{}`      |
 | `serviceMonitor.namespaceSelector` | The namespaceSelector is a selector for selecting either all namespaces or a list of namespaces | `{}`      |
 | `serviceMonitor.port`              | The port used by ServiceMonitor                                                                 | `http`    |
@@ -609,7 +610,8 @@ an extra object does not automatically wire it into the Deployment.
 | `podMonitor.interval`          | How frequently to scrape metrics                                                                     | `""`      |
 | `podMonitor.scrapeTimeout`     | Timeout after which the scrape is ended                                                              | `""`      |
 | `podMonitor.metricRelabelings` | Specify additional relabeling of metrics                                                             | `[]`      |
-| `podMonitor.relabelings`       | Specify general relabeling; the default copies the pod's `app` label                                 | `[app]`   |
+| `podMonitor.relabelings`       | Specify general relabeling                                                                           | `[]`      |
+| `podMonitor.podTargetLabels`   | Pod labels copied onto the scraped metrics                                                           | `[app]`   |
 | `podMonitor.selector`          | Prometheus instance selector labels                                                                  | `{}`      |
 | `podMonitor.namespaceSelector` | The namespaceSelector is a selector for selecting either all namespaces or a list of namespaces      | `{}`      |
 | `podMonitor.port`              | The port used by PodMonitor                                                                          | `http`    |
