@@ -21,7 +21,11 @@ spec:
   jobLabel: {{ .Values.podMonitor.jobLabel }}
   {{- end }}
   podMetricsEndpoints:
+    {{- if .Values.podMonitor.portNumber }}
+    - portNumber: {{ .Values.podMonitor.portNumber }}
+    {{- else }}
     - port:  {{ .Values.podMonitor.port  | quote }}
+    {{- end }}
       path: {{ .Values.podMonitor.path | quote }}
       {{- if .Values.podMonitor.interval }}
       interval: {{ .Values.podMonitor.interval }}

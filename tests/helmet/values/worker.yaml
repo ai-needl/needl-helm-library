@@ -1,0 +1,11 @@
+image:
+  repository: example
+
+commonLabels:
+  app: example-worker
+
+ports: []
+
+podMonitor:
+  enabled: true
+  portNumber: 5000
