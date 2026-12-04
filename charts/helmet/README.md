@@ -583,14 +583,15 @@ an extra object does not automatically wire it into the Deployment.
 |------------------------------------|-------------------------------------------------------------------------------------------------|-----------|
 | `serviceMonitor.enabled`           | Specify if a ServiceMonitor will be deployed for Prometheus Operator                            | `false`   |
 | `serviceMonitor.namespace`         | Namespace in which Prometheus is running                                                        | `""`      |
-| `serviceMonitor.labels`            | Additional ServiceMonitor labels (evaluated as a template)                                      | `{}`      |
+| `serviceMonitor.labels`            | ServiceMonitor labels (evaluated as a template)                                                 | `{release: kube-prometheus-stack}` |
 | `serviceMonitor.annotations`       | Additional ServiceMonitor annotations (evaluated as a template)                                 | `{}`      |
 | `serviceMonitor.jobLabel`          | The name of the label on the target service to use as the job name in Prometheus                | `""`      |
-| `serviceMonitor.honorLabels`       | The honorLabels chooses the metric's labels on collisions with target labels                    | `false`   |
+| `serviceMonitor.honorLabels`       | The honorLabels chooses the metric's labels on collisions with target labels                    | `true`    |
 | `serviceMonitor.interval`          | How frequently to scrape metrics                                                                | `""`      |
 | `serviceMonitor.scrapeTimeout`     | Timeout after which the scrape is ended                                                         | `""`      |
 | `serviceMonitor.metricRelabelings` | Specify additional relabeling of metrics                                                        | `[]`      |
 | `serviceMonitor.relabelings`       | Specify general relabeling                                                                      | `[]`      |
+| `serviceMonitor.podTargetLabels`   | Pod labels copied onto the scraped metrics                                                      | `[app]`   |
 | `serviceMonitor.selector`          | Prometheus instance selector labels                                                             | `{}`      |
 | `serviceMonitor.namespaceSelector` | The namespaceSelector is a selector for selecting either all namespaces or a list of namespaces | `{}`      |
 | `serviceMonitor.port`              | The port used by ServiceMonitor                                                                 | `http`    |
@@ -602,17 +603,19 @@ an extra object does not automatically wire it into the Deployment.
 |------------------------------------|-------------------------------------------------------------------------------------------------|-----------|
 | `podMonitor.enabled`           | Specify if a PodMonitor will be deployed for Prometheus Operator                                     | `false`   |
 | `podMonitor.namespace`         | Namespace in which Prometheus is running                                                             | `""`      |
-| `podMonitor.labels`            | Additional PodMonitor labels (evaluated as a template)                                               | `{}`      |
+| `podMonitor.labels`            | PodMonitor labels (evaluated as a template)                                                          | `{release: kube-prometheus-stack}` |
 | `podMonitor.annotations`       | Additional PodMonitor annotations (evaluated as a template)                                          | `{}`      |
 | `podMonitor.jobLabel`          | The name of the label on the target service to use as the job name in Prometheus                     | `""`      |
-| `podMonitor.honorLabels`       | The honorLabels chooses the metric's labels on collisions with target labels                         | `false`   |
+| `podMonitor.honorLabels`       | The honorLabels chooses the metric's labels on collisions with target labels                         | `true`    |
 | `podMonitor.interval`          | How frequently to scrape metrics                                                                     | `""`      |
 | `podMonitor.scrapeTimeout`     | Timeout after which the scrape is ended                                                              | `""`      |
 | `podMonitor.metricRelabelings` | Specify additional relabeling of metrics                                                             | `[]`      |
 | `podMonitor.relabelings`       | Specify general relabeling                                                                           | `[]`      |
+| `podMonitor.podTargetLabels`   | Pod labels copied onto the scraped metrics                                                           | `[app]`   |
 | `podMonitor.selector`          | Prometheus instance selector labels                                                                  | `{}`      |
 | `podMonitor.namespaceSelector` | The namespaceSelector is a selector for selecting either all namespaces or a list of namespaces      | `{}`      |
 | `podMonitor.port`              | The port used by PodMonitor                                                                          | `http`    |
+| `podMonitor.portNumber`        | Pod port number to scrape, used instead of `port` when set                                           | `""`      |
 | `podMonitor.path`              | The path used by PodMonitor                                                                          | `metrics` |
 
 ### ServiceAccount parameters

@@ -987,9 +987,10 @@ exports:
       ##
       namespace: ""
 
-      ## @param serviceMonitor.labels Additional ServiceMonitor labels (evaluated as a template)
+      ## @param serviceMonitor.labels ServiceMonitor labels (evaluated as a template). kube-prometheus-stack selects monitors labelled with its release
       ##
-      labels: {}
+      labels:
+        release: kube-prometheus-stack
 
       ## @param serviceMonitor.annotations Additional ServiceMonitor annotations (evaluated as a template)
       ##
@@ -1001,7 +1002,7 @@ exports:
 
       ## @param serviceMonitor.honorLabels honorLabels chooses the metric's labels on collisions with target labels
       ##
-      honorLabels: false
+      honorLabels: true
 
       ## @param serviceMonitor.interval How frequently to scrape metrics
       ## e.g:
@@ -1022,6 +1023,11 @@ exports:
       ## @param serviceMonitor.relabelings [array] Specify general relabeling
       ##
       relabelings: []
+
+      ## @param serviceMonitor.podTargetLabels [array] Pod labels copied onto the scraped metrics
+      ##
+      podTargetLabels:
+        - app
 
       ## @param serviceMonitor.selector Prometheus instance selector labels
       ## ref: https://github.com/bitnami/charts/tree/master/bitnami/prometheus-operator#prometheus-configuration
@@ -1058,6 +1064,10 @@ exports:
       #@param podMonitor.port The port where metrics should be scraped.
       port: "http"
 
+      ## @param podMonitor.portNumber Pod port number to scrape, used instead of `port` when set
+      ##
+      portNumber: ""
+
       ## @param podMonitor.path The path where metrics are exposed.
       ##
       path: "/metrics"
@@ -1070,13 +1080,23 @@ exports:
       ##
       scrapeTimeout: "10s"
 
-      ## @param podMonitor.labels Additional PodMonitor labels (evaluated as a template)
+      ## @param podMonitor.labels PodMonitor labels (evaluated as a template). kube-prometheus-stack selects monitors labelled with its release
       ##
-      labels: {}
+      labels:
+        release: kube-prometheus-stack
+
+      ## @param podMonitor.honorLabels honorLabels chooses the metric's labels on collisions with target labels
+      ##
+      honorLabels: true
 
       ## @param podMonitor.relabelings [array] Specify general relabeling
       ##
       relabelings: {}
+
+      ## @param podMonitor.podTargetLabels [array] Pod labels copied onto the scraped metrics
+      ##
+      podTargetLabels:
+        - app
 
       ## @param podMonitor.metricRelabelings [array] Specify additional relabeling of metrics
       ##

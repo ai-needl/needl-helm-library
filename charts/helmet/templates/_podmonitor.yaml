@@ -20,8 +20,15 @@ spec:
   {{- if .Values.podMonitor.jobLabel }}
   jobLabel: {{ .Values.podMonitor.jobLabel }}
   {{- end }}
+  {{- if .Values.podMonitor.podTargetLabels }}
+  podTargetLabels: {{- include "common.tplvalues.render" (dict "value" .Values.podMonitor.podTargetLabels "context" $) | nindent 4 }}
+  {{- end }}
   podMetricsEndpoints:
+    {{- if .Values.podMonitor.portNumber }}
+    - portNumber: {{ .Values.podMonitor.portNumber }}
+    {{- else }}
     - port:  {{ .Values.podMonitor.port  | quote }}
+    {{- end }}
       path: {{ .Values.podMonitor.path | quote }}
       {{- if .Values.podMonitor.interval }}
       interval: {{ .Values.podMonitor.interval }}

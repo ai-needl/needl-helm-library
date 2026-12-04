@@ -20,6 +20,9 @@ spec:
   {{- if .Values.serviceMonitor.jobLabel }}
   jobLabel: {{ .Values.serviceMonitor.jobLabel }}
   {{- end }}
+  {{- if .Values.serviceMonitor.podTargetLabels }}
+  podTargetLabels: {{- include "common.tplvalues.render" (dict "value" .Values.serviceMonitor.podTargetLabels "context" $) | nindent 4 }}
+  {{- end }}
   endpoints:
     - port:  {{ .Values.serviceMonitor.port  | quote }}
       path: {{ .Values.serviceMonitor.path | quote }}
