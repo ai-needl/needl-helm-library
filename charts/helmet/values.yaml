@@ -1061,13 +1061,12 @@ exports:
       ##
       jobLabel: ""
 
-      ## @param podMonitor.port Name of the container port to scrape
-      ##
-      port: "metrics"
+      #@param podMonitor.port The port where metrics should be scraped.
+      port: "http"
 
       ## @param podMonitor.containerPort Declared on the main container under `port`'s name, unless `ports` already has a port with that name. Empty to declare nothing.
       ##
-      containerPort: 5000
+      containerPort: ""
 
       ## @param podMonitor.path The path where metrics are exposed.
       ##

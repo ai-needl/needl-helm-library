@@ -614,8 +614,8 @@ an extra object does not automatically wire it into the Deployment.
 | `podMonitor.podTargetLabels`   | Pod labels copied onto the scraped metrics                                                           | `[app]`   |
 | `podMonitor.selector`          | Prometheus instance selector labels                                                                  | `{}`      |
 | `podMonitor.namespaceSelector` | The namespaceSelector is a selector for selecting either all namespaces or a list of namespaces      | `{}`      |
-| `podMonitor.port`              | Name of the container port to scrape                                                                 | `metrics` |
-| `podMonitor.containerPort`     | Declared on the main container as `port` unless `ports` already names it; empty declares nothing     | `5000`    |
+| `podMonitor.port`              | The port used by PodMonitor                                                                          | `http`    |
+| `podMonitor.containerPort`     | Declared on the main container as `port` unless `ports` already names it; empty declares nothing     | `""`      |
 | `podMonitor.path`              | The path used by PodMonitor                                                                          | `metrics` |
 
 ### ServiceAccount parameters

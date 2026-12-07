@@ -8,3 +8,5 @@ ports: []
 
 podMonitor:
   enabled: true
+  port: metrics
+  containerPort: 5000

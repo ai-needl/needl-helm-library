@@ -79,7 +79,6 @@ serviceMonitor:
 
 podMonitor:
   enabled: true
-  port: http
 
 extraObjects:
   - apiVersion: v1
