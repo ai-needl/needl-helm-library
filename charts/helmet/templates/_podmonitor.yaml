@@ -24,11 +24,7 @@ spec:
   podTargetLabels: {{- include "common.tplvalues.render" (dict "value" .Values.podMonitor.podTargetLabels "context" $) | nindent 4 }}
   {{- end }}
   podMetricsEndpoints:
-    {{- if .Values.podMonitor.portNumber }}
-    - portNumber: {{ .Values.podMonitor.portNumber }}
-    {{- else }}
     - port:  {{ .Values.podMonitor.port  | quote }}
-    {{- end }}
       path: {{ .Values.podMonitor.path | quote }}
       {{- if .Values.podMonitor.interval }}
       interval: {{ .Values.podMonitor.interval }}
@@ -57,5 +53,18 @@ spec:
       {{- if .Values.podMonitor.selector }}
       {{- include "common.tplvalues.render" (dict "value" .Values.podMonitor.selector "context" $) | nindent 6 }}
       {{- end }}
+{{- end }}
+{{- end -}}
+
+{{- define "helmet.podMonitor.containerPort" -}}
+{{- with .Values.podMonitor }}
+{{- if and .enabled .containerPort }}
+{{- $name := toString .port }}
+{{- $declared := false }}
+{{- range $.Values.ports }}
+{{- if eq (toString (get . "name")) $name }}{{ $declared = true }}{{ end }}
+{{- end }}
+{{- if not $declared }}{{ .containerPort }}{{ end }}
+{{- end }}
 {{- end }}
 {{- end -}}
