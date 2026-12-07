@@ -4,9 +4,13 @@ image:
 commonLabels:
   app: example-worker
 
-ports: []
+ports:
+  - name: metrics
+    containerPort: 5000
+    protocol: TCP
+
+service:
+  ports: []
 
 podMonitor:
   enabled: true
-  port: metrics
-  containerPort: 5000

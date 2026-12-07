@@ -46,3 +46,18 @@ Usage: {{ include "helmet.securityContext" .Values.containerSecurityContext }}
 {{- end -}}
 {{- toYaml $securityContext -}}
 {{- end -}}
+
+{{/*
+Fail the render when a monitor's port names none of the ports it is scraped
+through; the operator would otherwise keep no targets and scrape nothing.
+Usage: {{ include "helmet.requirePortName" (dict "name" .Values.podMonitor.port "ports" .Values.ports "field" "podMonitor.port" "list" "ports") }}
+*/}}
+{{- define "helmet.requirePortName" -}}
+{{- $names := list -}}
+{{- range .ports -}}
+{{- $names = append $names (toString .name) -}}
+{{- end -}}
+{{- if not (has (toString .name) $names) -}}
+{{- fail (printf "%s %q names no port in %s" .field (toString .name) .list) -}}
+{{- end -}}
+{{- end -}}

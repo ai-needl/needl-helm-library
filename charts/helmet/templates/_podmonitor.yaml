@@ -1,5 +1,6 @@
 {{- define "helmet.podmonitor" -}}
 {{- if .Values.podMonitor.enabled }}
+{{- include "helmet.requirePortName" (dict "name" .Values.podMonitor.port "ports" .Values.ports "field" "podMonitor.port" "list" "ports") }}
 ---
 apiVersion: monitoring.coreos.com/v1
 kind: PodMonitor
@@ -53,18 +54,5 @@ spec:
       {{- if .Values.podMonitor.selector }}
       {{- include "common.tplvalues.render" (dict "value" .Values.podMonitor.selector "context" $) | nindent 6 }}
       {{- end }}
-{{- end }}
-{{- end -}}
-
-{{- define "helmet.podMonitor.containerPort" -}}
-{{- with .Values.podMonitor }}
-{{- if and .enabled .containerPort }}
-{{- $name := toString .port }}
-{{- $declared := false }}
-{{- range $.Values.ports }}
-{{- if eq (toString (get . "name")) $name }}{{ $declared = true }}{{ end }}
-{{- end }}
-{{- if not $declared }}{{ .containerPort }}{{ end }}
-{{- end }}
 {{- end }}
 {{- end -}}

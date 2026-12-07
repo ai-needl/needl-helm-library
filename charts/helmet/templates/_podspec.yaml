@@ -34,17 +34,8 @@ containers:
           name: {{ include "helmet.sealedSecretName" . }}
       {{- end }}
     {{- end }}
-    {{- $metricsPort := include "helmet.podMonitor.containerPort" . }}
-    {{- if or .Values.ports $metricsPort }}
-    ports:
-      {{- if .Values.ports }}
-      {{- include "common.tplvalues.render" (dict "value" .Values.ports "context" $) | nindent 6 }}
-      {{- end }}
-      {{- if $metricsPort }}
-      - name: {{ .Values.podMonitor.port }}
-        containerPort: {{ $metricsPort }}
-        protocol: TCP
-      {{- end }}
+    {{- if .Values.ports }}
+    ports: {{- include "common.tplvalues.render" (dict "value" .Values.ports "context" $) | nindent 6 }}
     {{- end }}
     {{- if and .Values.livenessProbe.enabled (omit .Values.livenessProbe "enabled") }}
     livenessProbe: {{- include "common.tplvalues.render" (dict "value" (omit .Values.livenessProbe "enabled") "context" $) | nindent 6 }}

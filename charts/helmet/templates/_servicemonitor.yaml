@@ -1,5 +1,6 @@
 {{- define "helmet.servicemonitor" -}}
 {{- if .Values.serviceMonitor.enabled }}
+{{- include "helmet.requirePortName" (dict "name" .Values.serviceMonitor.port "ports" .Values.service.ports "field" "serviceMonitor.port" "list" "service.ports") }}
 ---
 apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor

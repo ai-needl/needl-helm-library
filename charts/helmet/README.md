@@ -594,7 +594,7 @@ an extra object does not automatically wire it into the Deployment.
 | `serviceMonitor.podTargetLabels`   | Pod labels copied onto the scraped metrics                                                      | `[app]`   |
 | `serviceMonitor.selector`          | Prometheus instance selector labels                                                             | `{}`      |
 | `serviceMonitor.namespaceSelector` | The namespaceSelector is a selector for selecting either all namespaces or a list of namespaces | `{}`      |
-| `serviceMonitor.port`              | The port used by ServiceMonitor                                                                 | `http`    |
+| `serviceMonitor.port`              | Name of the port in `service.ports` that ServiceMonitor scrapes                                 | `http`    |
 | `serviceMonitor.path`              | The path used by ServiceMonitor                                                                 | `metrics` |
 
 ### Prometheus Operator PodMonitor parameters
@@ -614,8 +614,7 @@ an extra object does not automatically wire it into the Deployment.
 | `podMonitor.podTargetLabels`   | Pod labels copied onto the scraped metrics                                                           | `[app]`   |
 | `podMonitor.selector`          | Prometheus instance selector labels                                                                  | `{}`      |
 | `podMonitor.namespaceSelector` | The namespaceSelector is a selector for selecting either all namespaces or a list of namespaces      | `{}`      |
-| `podMonitor.port`              | The port used by PodMonitor                                                                          | `http`    |
-| `podMonitor.containerPort`     | Declared on the main container as `port` unless `ports` already names it; empty declares nothing     | `""`      |
+| `podMonitor.port`              | Name of the container port in `ports` that PodMonitor scrapes                                        | `metrics` |
 | `podMonitor.path`              | The path used by PodMonitor                                                                          | `metrics` |
 
 ### ServiceAccount parameters
