@@ -1,5 +1,6 @@
 {{- define "helmet.podmonitor" -}}
 {{- if .Values.podMonitor.enabled }}
+{{- include "helmet.requirePortName" (dict "name" .Values.podMonitor.port "ports" .Values.ports "field" "podMonitor.port" "list" "ports") }}
 ---
 apiVersion: monitoring.coreos.com/v1
 kind: PodMonitor
@@ -19,6 +20,9 @@ metadata:
 spec:
   {{- if .Values.podMonitor.jobLabel }}
   jobLabel: {{ .Values.podMonitor.jobLabel }}
+  {{- end }}
+  {{- if .Values.podMonitor.podTargetLabels }}
+  podTargetLabels: {{- include "common.tplvalues.render" (dict "value" .Values.podMonitor.podTargetLabels "context" $) | nindent 4 }}
   {{- end }}
   podMetricsEndpoints:
     - port:  {{ .Values.podMonitor.port  | quote }}

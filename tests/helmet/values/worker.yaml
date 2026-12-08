@@ -1,0 +1,16 @@
+image:
+  repository: example
+
+commonLabels:
+  app: example-worker
+
+ports:
+  - name: metrics
+    containerPort: 5000
+    protocol: TCP
+
+service:
+  ports: []
+
+podMonitor:
+  enabled: true
