@@ -510,7 +510,7 @@ an extra object does not automatically wire it into the Deployment.
 |------------------------------|------------------------------------------------------------------------------------------|----------|
 | `sealedSecret.name`          | Secret name; must match the name the values were sealed for (defaults to <fullname>-env) | `""`     |
 | `sealedSecret.type`          | Type of the Secret the controller creates                                                | `Opaque` |
-| `sealedSecret.encryptedData` | Sealed values, keyed by env var name; each becomes an env var via envFrom                | `{}`     |
+| `sealedSecret.encryptedData` | Sealed values, keyed by env var name; each becomes an env var via envFrom. A change rolls the Deployment's pods (`checksum/sealedSecret`) | `{}`     |
 
 ### ConfigMap parameters
 
