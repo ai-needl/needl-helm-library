@@ -37,6 +37,11 @@ spec:
         {{- if or .Values.secret.data .Values.secret.stringData }}
         checksum/secret: {{ include "helmet.secret" . | sha256sum }}
         {{- end }}
+        {{- /* Pods read the unsealed values only at start, so a re-seal must roll them. Only the sealed data
+               and type: labels in the rendered object would roll pods on unrelated chart changes. */}}
+        {{- if .Values.sealedSecret.encryptedData }}
+        checksum/sealedSecret: {{ dict "encryptedData" .Values.sealedSecret.encryptedData "type" .Values.sealedSecret.type | toYaml | sha256sum }}
+        {{- end }}
       labels: {{- include "common.labels.standard" ( dict "customLabels" $podLabels "context" $ ) | nindent 8 }}
     spec:
       {{- if .Values.podRestartPolicy }}
