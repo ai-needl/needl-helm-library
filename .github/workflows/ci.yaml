@@ -157,3 +157,48 @@ jobs:
             echo "    repository: oci://$ECR_REGISTRY/$ECR_NAMESPACE"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
+  release-ghcr:
+    name: Release to GHCR
+    # After ECR, whose release rejects a chart change without a version bump
+    needs: release-stage
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      GHCR_NAMESPACE: ghcr.io/${{ github.repository_owner }}/helm-library
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Install Helm
+        uses: azure/setup-helm@v4
+        with:
+          version: ${{ env.HELM_VERSION }}
+
+      - name: Log in to GHCR
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GITHUB_TOKEN" \
+            | helm registry login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+
+      - name: Publish the chart version if GHCR lacks it
+        run: |
+          set -euo pipefail
+          name=$(yq -r '.name' "$CHART_DIR/Chart.yaml")
+          version=$(yq -r '.version' "$CHART_DIR/Chart.yaml")
+
+          if lookup=$(helm show chart "oci://$GHCR_NAMESPACE/$name" --version "$version" 2>&1); then
+            echo "$name $version is already on GHCR."
+            exit 0
+          elif [[ "$lookup" != *"not found"* ]]; then
+            echo "::error::Could not check GHCR for $name $version: $lookup"
+            exit 1
+          fi
+
+          helm dependency build "$CHART_DIR"
+          helm package "$CHART_DIR" --destination dist
+          helm push "dist/$name-$version.tgz" "oci://$GHCR_NAMESPACE"
+          echo "Published \`$name\` $version to \`oci://$GHCR_NAMESPACE\`" >> "$GITHUB_STEP_SUMMARY"
