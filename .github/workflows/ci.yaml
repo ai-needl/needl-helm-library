@@ -160,8 +160,10 @@ jobs:
 
   release-ghcr:
     name: Release to GHCR
-    # After ECR, whose release rejects a chart change without a version bump
     needs: release-stage
+    # Runs even if the ECR release fails, so a manual run can recover a failed GHCR push.
+    # Safe because it only publishes the commit the ECR release tagged.
+    if: ${{ !cancelled() && needs.release-stage.result != 'skipped' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -171,6 +173,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       - name: Install Helm
         uses: azure/setup-helm@v4
@@ -198,6 +202,7 @@ jobs:
             exit 1
           fi
 
+          git checkout --quiet "$name-$version"
           helm dependency build "$CHART_DIR"
           helm package "$CHART_DIR" --destination dist
           helm push "dist/$name-$version.tgz" "oci://$GHCR_NAMESPACE"
