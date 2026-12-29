@@ -21,12 +21,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           fetch-depth: 0
 
       - name: Install Helm
-        uses: azure/setup-helm@v4
+        uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4 # v4.3.1
         with:
           version: ${{ env.HELM_VERSION }}
 
@@ -84,7 +84,7 @@ jobs:
       ECR_NAMESPACE: ${{ vars.ECR_NAMESPACE || 'helm-library' }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           fetch-depth: 0
 
@@ -108,13 +108,13 @@ jobs:
 
       - name: Install Helm
         if: steps.changes.outputs.chart == 'true'
-        uses: azure/setup-helm@v4
+        uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4 # v4.3.1
         with:
           version: ${{ env.HELM_VERSION }}
 
       - name: Configure AWS credentials
         if: steps.changes.outputs.chart == 'true'
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1
         with:
           role-to-assume: ${{ secrets.ECR_PUBLISH_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
@@ -157,3 +157,53 @@ jobs:
             echo "    repository: oci://$ECR_REGISTRY/$ECR_NAMESPACE"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
+  release-ghcr:
+    name: Release to GHCR
+    needs: release-stage
+    # Runs even if the ECR release fails, so a manual run can recover a failed GHCR push.
+    # Safe because it only publishes the commit the ECR release tagged.
+    if: ${{ !cancelled() && needs.release-stage.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      GHCR_NAMESPACE: ghcr.io/${{ github.repository_owner }}/helm-library
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          fetch-depth: 0
+
+      - name: Install Helm
+        uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4 # v4.3.1
+        with:
+          version: ${{ env.HELM_VERSION }}
+
+      - name: Log in to GHCR
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GITHUB_TOKEN" \
+            | helm registry login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+
+      - name: Publish the chart version if GHCR lacks it
+        run: |
+          set -euo pipefail
+          name=$(yq -r '.name' "$CHART_DIR/Chart.yaml")
+          version=$(yq -r '.version' "$CHART_DIR/Chart.yaml")
+
+          if lookup=$(helm show chart "oci://$GHCR_NAMESPACE/$name" --version "$version" 2>&1); then
+            echo "$name $version is already on GHCR."
+            exit 0
+          elif [[ "$lookup" != *"not found"* ]]; then
+            echo "::error::Could not check GHCR for $name $version: $lookup"
+            exit 1
+          fi
+
+          git checkout --quiet "$name-$version"
+          helm dependency build "$CHART_DIR"
+          helm package "$CHART_DIR" --destination dist
+          helm push "dist/$name-$version.tgz" "oci://$GHCR_NAMESPACE"
+          echo "Published \`$name\` $version to \`oci://$GHCR_NAMESPACE\`" >> "$GITHUB_STEP_SUMMARY"
